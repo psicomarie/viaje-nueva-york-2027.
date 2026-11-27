@@ -62,6 +62,46 @@ select,input[type=number]{width:100%;padding:8px;border-radius:7px;border:1px so
 input[type=checkbox]{width:18px;height:18px;vertical-align:-3px;margin-right:8px}
 .total{font:700 52px/1 var(--disp);font-variant-numeric:tabular-nums}
 footer{padding:34px 0 50px;color:var(--soft);font-size:15px}
+input[type=text],input[type=date]{width:100%;padding:8px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.gform{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px;align-items:end}
+.gform label{margin-bottom:12px}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button.principal{background:var(--ink);color:var(--bg)}
+button.mini{font-size:15px;padding:3px 10px;margin:0 4px 4px 0}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td input.pres{width:110px;text-align:right}
+tfoot td{font-weight:700;border-top:3px solid var(--ink)}
+.pasado{color:var(--wtc);font-weight:700}
+.barra{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.barra i{display:block;height:100%;width:0;background:var(--jc)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.kpis b{display:block;font:700 clamp(22px,5.5vw,34px)/1.1 var(--disp);font-variant-numeric:tabular-nums}
+.sheet{margin-top:14px}
+.sheet table th,.sheet table td{border:1px solid var(--line)}
+@media (max-width:600px){
+#gastos table{min-width:0}
+#gastos thead{display:none}
+#gastos tbody,#gastos tfoot{display:block}
+#gastos table{display:block;border:0}
+#gastos tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:8px;padding:6px 0;align-content:start}
+#gastos .sheet table td{border:0;padding:3px 10px;min-width:0;overflow-wrap:anywhere}
+#gastos td[colspan]{grid-column:1/-1}
+#g_filas td:nth-child(1){order:1}
+#g_filas td:nth-child(2){order:2;font-weight:700}
+#g_filas td:nth-child(5){order:3;font-weight:700}
+#g_filas td:nth-child(5):before{content:"US$ "}
+#g_filas td:nth-child(3),#g_filas td:nth-child(4),#g_filas td:nth-child(6){order:4;grid-column:1/-1}
+#gastos .t1 tfoot td[colspan]{grid-column:1/3}
+#gastos .t1 tfoot td:last-child{display:none}
+#gastos .t1 tfoot .num:before{content:"US$ "}
+#gastos .t2 td:first-child{grid-column:1/-1;font-weight:700}
+#gastos .t2 td:nth-child(n+2){text-align:left;white-space:normal}
+#gastos .t2 td:nth-child(2):before,#gastos .t2 td:nth-child(3):before,#gastos .t2 td:nth-child(4):before{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+#gastos .t2 td:nth-child(2):before{content:"Presupuesto"}
+#gastos .t2 td:nth-child(3):before{content:"Gastado"}
+#gastos .t2 td:nth-child(4):before{content:"Disponible"}
+#gastos td input.pres{width:100%;text-align:left;padding:4px 6px}
+}
 </style>
 </head>
 <body>
@@ -70,27 +110,26 @@ footer{padding:34px 0 50px;color:var(--soft);font-size:15px}
 <p>Mariela, Blanca y la familia · sábado 23 de enero al domingo 7 de febrero de 2027 · precios consultados el 27/11/2026, en dólares</p>
 </div></header>
 <nav aria-label="Secciones"><div class="wrap">
-<a href="#resumen">Resumen</a><a href="#mapas">Mapas</a><a href="#dias">Día por día</a><a href="#rey">El Rey León</a><a href="#moverse">Transporte</a><a href="#plata">Presupuesto</a><a href="#comer">Comer y compras</a><a href="#lista">Pendientes</a><a href="#fuentes">Fuentes</a>
+<a href="#resumen">Resumen</a><a href="#mapas">Mapas</a><a href="#dias">Día por día</a><a href="#rey">El Rey León</a><a href="#moverse">Transporte</a><a href="#plata">Presupuesto</a><a href="#gastos">Mis gastos</a><a href="#comer">Comer y compras</a><a href="#lista">Pendientes</a><a href="#fuentes">Fuentes</a>
 </div></nav>
 <main class="wrap">
 
 <section id="resumen">
 <h2>Lo esencial</h2>
 <div class="grid">
-<div class="card"><h3>Vuelos Avianca (pasaje de Mariela)</h3><ul>
+<div class="card"><h3>Vuelos Avianca (todos juntos)</h3><ul>
 <li><b>Sáb 23/01:</b> AV212 Asunción 07:55 → Bogotá 11:15. AV244 16:40 → JFK 22:35.</li>
 <li><b>Dom 07/02:</b> AV211 JFK 14:25 → Bogotá 20:30. AV213 22:35 → Asunción lun 08/02 05:55.</li></ul></div>
 <div class="card"><h3>Dónde duermen</h3><ul>
 <li><b>Mariela y Blanca:</b> Airbnb, 124 Dekalb Ave.</li>
-<li><b>Tíos:</b> lo de Sergio, 56 Glenwood Ave #22 (unos 360 m en línea recta).</li>
-<li><b>Vie 29 y sáb 30:</b> tía Maru, Blanqui y Mariela pueden quedarse en lo de Gina.</li></ul></div>
+<li><b>Tíos:</b> lo de Sergio, 56 Glenwood Ave #22 (unos 360 m en línea recta).</li></ul></div>
 <div class="card"><h3>La boda de Gina y Pedro</h3><ul>
 <li><b>Jue 28:</b> picada, 77 Erie St. Casual.</li>
 <li><b>Vie 29:</b> cena familiar, restaurante por definir. Ropa normal.</li>
 <li><b>Sáb 30:</b> Hudson House, 2 Chapel Ave. Formal elegante, cualquier color menos blanco.</li></ul></div>
 </div>
 <div class="alert"><b>Antes de viajar, ojo con esto</b><ul>
-<li>La tarifa Light incluye carry-on de 10 kg y <b>ninguna valija despachada</b> (referencia del pasaje: US$155 la primera y US$250 la segunda, por sentido).</li>
+<li>La tarifa Light incluye carry-on de 10 kg y <b>ninguna valija despachada</b> (referencia del pasaje de Mariela: US$155 la primera y US$250 la segunda, por sentido). Revisen la tarifa en cada pasaje.</li>
 <li>El Met <b>cierra los miércoles</b>.</li>
 <li>Fines de enero: entre -5 °C y 4 °C, con posible nieve. Campera abrigada, gorro, guantes y calzado que aguante agua.</li>
 </ul></div>
@@ -123,7 +162,7 @@ footer{padding:34px 0 50px;color:var(--soft);font-size:15px}
 <line x1="270" y1="610" x2="370" y2="610" stroke="var(--ink)" stroke-width="3"/><text x="300" y="600">1 km</text><text x="12" y="24">Norte ↑</text>
 </svg>
 <ol>
-<li>Airbnb, 124 Dekalb Ave</li><li>Lo de Sergio, 56 Glenwood Ave</li><li>PATH Journal Square (unos 850 m en línea recta desde el Airbnb: calculen 15 minutos a pie)</li><li>Lo de Gina, 77 Erie St</li><li>PATH Grove Street</li><li>Hudson House (con traslado de los novios)</li><li>Liberty State Park</li><li>Newport Centre</li>
+<li>Airbnb, 124 Dekalb Ave</li><li>Lo de Sergio, 56 Glenwood Ave</li><li>PATH Journal Square (unos 850 m en línea recta desde el Airbnb: calculen 15 minutos a pie)</li><li>Picada del jueves 28, 77 Erie St</li><li>PATH Grove Street</li><li>Hudson House (con traslado de los novios)</li><li>Liberty State Park</li><li>Newport Centre</li>
 </ol>
 <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=124+Dekalb+Ave+Jersey+City&destination=Journal+Square+PATH&travelmode=walking">Ruta a pie del Airbnb al tren</a>
 </div>
@@ -166,7 +205,7 @@ footer{padding:34px 0 50px;color:var(--soft);font-size:15px}
 <div class="grid">
 <div class="card"><h3>Tarifas</h3><ul><li>PATH: US$3,25 por viaje.</li><li>Metro y bus de NY: US$3.</li><li>AirTrain JFK: US$8,75.</li><li>Ferry de Staten Island: gratis.</li></ul></div>
 <div class="card"><h3>Cómo pagar</h3><ul><li>Tarjeta Visa o Mastercard sin contacto, tocando el molinete.</li><li>En PATH, una tarjeta paga hasta 4 personas: tocar una vez por cada una.</li><li>Lleven cada una la suya como respaldo y avisen al banco.</li></ul></div>
-<div class="card"><h3>Llegada, sáb 23</h3><ul><li>Pedri las busca; deciden tren o Uber.</li><li>Tren: AirTrain a Jamaica → metro E a World Trade Center → PATH a Journal Square. <b>US$15 por persona.</b></li><li>Uber: miren el precio en la app antes de pedir. Entre varios y con valijas puede convenir.</li><li>Avisen al anfitrión que llegan de madrugada.</li></ul></div>
+<div class="card"><h3>Llegada, sáb 23</h3><ul><li>Pedri los busca; deciden tren o Uber.</li><li>Tren: AirTrain a Jamaica → metro E a World Trade Center → PATH a Journal Square. <b>US$15 por persona.</b></li><li>Uber: miren el precio en la app antes de pedir. Entre varios y con valijas puede convenir; verifiquen que entren todos y el equipaje, o pidan dos autos.</li><li>Avisen al anfitrión que llegan de madrugada.</li></ul></div>
 <div class="card"><h3>Regreso, dom 7</h3><ul><li>En tren: salir <b>09:00 a 09:30</b> (hagan el camino inverso).</li><li>En Uber: salir cerca de las 10:00.</li><li>Meta: estar en la terminal 4 hacia las 11:30. El domingo revisen horarios.</li></ul></div>
 </div>
 </section>
@@ -193,6 +232,48 @@ footer{padding:34px 0 50px;color:var(--soft);font-size:15px}
 </div>
 </section>
 
+<section id="gastos">
+<h2>Mis gastos</h2>
+<p class="soft">Anotá cada gasto en dólares. Se guarda en este navegador y no se envía a ningún lado. De vez en cuando, guardá una copia.</p>
+<div class="alert" id="g_aviso" hidden><b>Atención:</b> este navegador no está guardando los datos. Descargá el archivo antes de cerrar la página.</div>
+<div class="card" aria-live="polite">
+<div class="kpis"><div><small>Presupuesto</small><b id="g_kp"></b></div><div><small>Gastado</small><b id="g_kg"></b></div><div><small id="g_kdl">Disponible</small><b id="g_kd"></b></div></div>
+<div class="barra"><i id="g_barra"></i></div><small id="g_pct"></small>
+</div>
+<form class="card sheet" id="g_form" novalidate>
+<h3 id="g_titulo">Anotar un gasto</h3>
+<div class="gform">
+<label>Fecha<input type="date" id="g_fecha"></label>
+<label>Categoría<select id="g_cat"></select></label>
+<label>Detalle<input type="text" id="g_det" maxlength="120" placeholder="Ej.: pizza en Midtown"></label>
+<label>Monto en US$<input type="text" inputmode="decimal" id="g_monto" placeholder="Ej.: 12,50"></label>
+<label>Pagado con<select id="g_pago"><option>Tarjeta de crédito</option><option>Tarjeta de débito</option><option>Efectivo</option></select></label>
+</div>
+<p class="pasado" id="g_error" role="alert" hidden></p>
+<div class="acciones"><button type="submit" class="principal" id="g_ok">Agregar gasto</button><button type="button" id="g_cancelar" hidden>Cancelar</button></div>
+</form>
+<div class="sheet"><h3>Detalle de gastos</h3>
+<div class="scroll"><table class="t1">
+<thead><tr><th>Fecha</th><th>Categoría</th><th>Detalle</th><th>Pagado con</th><th class="num">US$</th><th>Acciones</th></tr></thead>
+<tbody id="g_filas"></tbody>
+<tfoot><tr><td colspan="4">Total</td><td class="num" id="g_total"></td><td></td></tr></tfoot>
+</table></div></div>
+<div class="sheet"><h3>Resumen por categoría</h3>
+<p class="soft">El presupuesto inicial es para una persona. Podés cambiar cada monto.</p>
+<div class="scroll"><table class="t2">
+<thead><tr><th>Categoría</th><th class="num">Presupuesto</th><th class="num">Gastado</th><th class="num">Disponible</th></tr></thead>
+<tbody id="g_resumen"></tbody>
+<tfoot><tr><td>Total</td><td class="num" id="g_tp"></td><td class="num" id="g_tg"></td><td class="num" id="g_td"></td></tr></tfoot>
+</table></div></div>
+<div class="acciones">
+<button type="button" id="g_csv">Descargar para Excel</button>
+<button type="button" id="g_copia">Guardar copia</button>
+<button type="button" id="g_restaurar">Recuperar copia</button>
+<input type="file" id="g_archivo" accept=".json,application/json" hidden>
+</div>
+<p class="soft" id="g_msg" role="status"></p>
+</section>
+
 <section id="comer">
 <h2>Comer y comprar sin pagar de más</h2>
 <div class="grid">
@@ -206,6 +287,7 @@ footer{padding:34px 0 50px;color:var(--soft);font-size:15px}
 <section id="lista">
 <h2>Pendientes</h2>
 <p class="soft">Las marcas se guardan solo en este dispositivo.</p>
+<div class="card" style="margin-bottom:14px"><h3>Ya resuelto</h3><ul><li>✅ Visa vigente.</li><li>✅ Seguro de viaje.</li><li>✅ Todos en los mismos vuelos de ida y vuelta.</li></ul></div>
 <div class="card" id="checks"></div>
 </section>
 
@@ -240,14 +322,14 @@ var C={viaje:'var(--viaje)',jc:'var(--jc)',wtc:'var(--wtc)',mid:'var(--mid)',bod
 var AB='124 Dekalb Ave Jersey City';
 // [fecha, linea, etiquetas, titulo, transporte, entradas, pasos, nota, ruta, modo]
 var D=[
-['Sáb 23/01','viaje','boda','Llegada',15,'',[['07:55','Salida de Asunción','Escala en Bogotá'],['22:35','Llegada a JFK, terminal 4','Calculen tiempo para migración'],['Noche','Pedri las espera','Tren o Uber hasta Jersey City']],'',['JFK Terminal 4',AB],'transit'],
+['Sáb 23/01','viaje','boda','Llegada',15,'',[['07:55','Salida de Asunción','Escala en Bogotá'],['22:35','Llegada a JFK, terminal 4','Calculen tiempo para migración'],['Noche','Pedri los espera','Tren o Uber hasta Jersey City'],['Al llegar','Primero lo de Sergio, después el Airbnb','Quedan a unos 360 m en línea recta']],'Llegan todos en el mismo vuelo.',['JFK Terminal 4','56 Glenwood Ave Jersey City',AB],'transit'],
 ['Dom 24/01','jc','paseo','Descanso y primera vista de Manhattan',6.5,'',[['Mañana','Dormir y supermercado','Compra para cocinar en el Airbnb'],['14:00','Liberty State Park','Estatua a lo lejos y estación histórica'],['16:00','Costanera de Exchange Place','El skyline del Bajo Manhattan'],['19:00','Cena por Grove Street','Opcional']],'Día suave. Transporte ≈.',[AB,'Liberty State Park CRRNJ Terminal','Exchange Place Jersey City'],'transit'],
 ['Lun 25/01','wtc','tia','Bajo Manhattan con la tía',6.5,'Museo 9/11 gratis',[['07:00','Reservar el museo en la web','Las entradas gratis salen ese lunes'],['10:30','PATH a World Trade Center: Oculus','Sentarse y tomar algo'],['11:15','Wall Street y la Bolsa','Se ve desde afuera'],['11:45','El Toro, Bowling Green','Puede haber fila para la foto'],['12:15','Almuerzo con pausa',''],['13:15','Ferry de Staten Island ida y vuelta','Salen de Whitehall. A la ida, lado derecho. Bajar en St. George y volver a subir'],['15:45','Memorial 9/11','Gratis'],['17:30','Museo 9/11','Si la tía está cansada, se puede dejar']],'Plan B por nieve o viento: pasar este día al lunes 01/02.',['Oculus World Trade Center','New York Stock Exchange','Charging Bull','Whitehall Terminal','9/11 Memorial'],'walking'],
 ['Mar 26/01','mid','tia','Central Park y Museo Metropolitano',12.5,'Met US$30',[['09:30','PATH a calle 33',''],['10:00','Metro B hasta 81 St','Desde 34 St-Herald Sq'],['10:20','Cruzar Central Park','Corto y con bancos. Con hielo, rodear en bus'],['11:00','Met','Elegir 3 o 4 salas, no intentar verlo todo'],['13:00','Pausa y almuerzo',''],['16:00','Vuelta en metro y PATH','']],'Cierra a las 17:00 este día. Viernes y sábado abre hasta las 21:00.',['81 St Museum of Natural History station','The Metropolitan Museum of Art'],'walking'],
 ['Mié 27/01','mid','paseo compra','Midtown libre para Mariela y Blanca',6.5,'',[['10:00','Grand Central y Biblioteca Pública',''],['12:00','Bryant Park','Pista gratis con patines propios, 8:00 a 22:00'],['14:00','Herald Square y Macy\'s','Empire State por fuera']],'La tía descansa antes de la semana de boda.',['Grand Central Terminal','New York Public Library','Bryant Park','Macys Herald Square'],'walking'],
 ['Jue 28/01','boda','boda paseo','Chelsea y picada en lo de Gina',13,'',[['10:00','Chelsea Market','PATH hasta 14 St'],['11:30','High Line y Little Island',''],['14:00','Volver a descansar',''],['Noche','Picada, 77 Erie St','Casual. PATH a Grove Street y unos 10 minutos a pie']],'Confirmen la hora de la picada.',['Chelsea Market','High Line','Little Island'],'walking'],
-['Vie 29/01','boda','boda compra','Preparativos y cena familiar',6.5,'',[['Mañana','Newport Centre','Últimos detalles'],['Tarde','Peluquería y bolso','Si duermen en lo de Gina, lleven la ropa de la boda'],['Noche','Cena familiar','Ropa normal. Restaurante por definir']],'Transporte ≈.',[AB,'Newport Centre Jersey City','77 Erie St Jersey City'],'transit'],
-['Sáb 30/01','boda','boda','Casamiento de Gina y Pedro',0,'',[['Mañana','Descanso',''],['Tarde','Prepararse','Formal elegante, sin blanco. Abrigo encima'],['Noche','Ceremonia y recepción, Hudson House','Confirmar hora y punto del traslado'],['Madrugada','After party en el Westin','479 Washington Blvd']],'Pregunten a los novios desde dónde sale el transporte.',['77 Erie St Jersey City','Hudson House 2 Chapel Ave Jersey City'],'driving'],
+['Vie 29/01','boda','boda compra','Preparativos y cena familiar',6.5,'',[['Mañana','Newport Centre','Últimos detalles'],['Tarde','Peluquería y bolso','Dejar lista la ropa de la boda'],['Noche','Cena familiar','Ropa normal. Restaurante por definir']],'Transporte ≈.',[AB,'Newport Centre Jersey City',AB],'transit'],
+['Sáb 30/01','boda','boda','Casamiento de Gina y Pedro',3.25,'',[['Mañana','Descanso',''],['Tarde','Prepararse','Formal elegante, sin blanco. Abrigo encima'],['Noche','Ceremonia y recepción, Hudson House','Confirmar hora y punto del traslado'],['Madrugada','After party en el Westin','479 Washington Blvd'],['Al terminar','Vuelta al Airbnb','PATH desde Newport a Journal Square, o Uber compartido']],'Pregunten a los novios desde dónde sale el transporte. Si queda lejos del Airbnb, llegar hasta ahí puede sumar un viaje.',[AB,'Hudson House 2 Chapel Ave Jersey City'],'driving'],
 ['Dom 31/01','jc','paseo','Descanso y Hoboken',6.5,'',[['Mañana','Dormir',''],['15:00','Pier A y calle Washington','Vista de Midtown. Opcional'],['Noche','Cena en el Airbnb','']],'Si hay cansancio o mucho frío, quedarse.',['Hoboken PATH Station','Pier A Park Hoboken','Carlos Bakery Hoboken'],'walking'],
 ['Lun 01/02','compra','compra','Jersey Gardens',10.5,'',[['10:00','PATH a Newark Penn Station',''],['10:45','Bus 40 de NJ Transit al outlet','Alternativa: bus 111 desde Port Authority, o Uber compartido'],['11:30','Compras','Fijen un tope antes de entrar'],['16:00','Regreso','Verificar el horario del bus']],'Tarifa del bus ≈. Confirmen en la app de NJ Transit.',[AB,'The Mills at Jersey Gardens'],'transit'],
 ['Mar 02/02','mid','tia','Rockefeller Center y El Rey León',6.5,'Obra desde US$149,76',[['Mañana','Descanso','Para llegar con energía a la noche'],['14:00','PATH a calle 33','Caminando hay unos 20 minutos; el metro suma US$3'],['15:00','Rockefeller Center y San Patricio','Mirador opcional'],['17:00','Merienda o cena temprana','Sentadas'],['18:15','Times Square y Minskoff Theatre',''],['19:00','El Rey León','Termina cerca de las 21:30. Volver desde calle 33']],'',['33rd Street PATH Station','Rockefeller Center','St Patricks Cathedral','Times Square','Minskoff Theatre'],'walking'],
@@ -255,14 +337,14 @@ var D=[
 ['Jue 04/02','viaje','paseo','Libre o Filadelfia',0,'Excursión sin cotizar',[['Opción A','Descanso y paseo por Jersey City',''],['Opción B','Tren a Filadelfia','Campana de la Libertad y Reading Terminal Market']],'Coticen la excursión antes de decidir.',[AB,'Liberty Bell Philadelphia'],'transit'],
 ['Vie 05/02','compra','compra paseo','SoHo y Greenwich Village',6.5,'',[['10:30','SoHo','Vidrieras y marcas'],['13:00','Almuerzo en el Village',''],['15:00','Washington Square Park',''],['Noche','Cena en el Airbnb','']],'',['SoHo New York','Washington Square Park'],'walking'],
 ['Sáb 06/02','wtc','paseo','Año Nuevo Lunar en Chinatown',6.5,'',[['11:00','Chinatown','El gran desfile suele ser otro domingo'],['13:00','Dim sum o fideos',''],['14:30','Little Italy','A pie'],['Noche','Armar valijas','Pesar el equipaje']],'Todo queda en la misma zona.',['Chinatown Manhattan','Nom Wah Tea Parlor','Little Italy Manhattan'],'walking'],
-['Dom 07/02','viaje','paseo','Regreso',15,'',[['09:00','Salir del Airbnb','En Uber, cerca de las 10:00'],['11:30','Llegar a JFK, terminal 4',''],['14:25','Vuelo a Bogotá','Asunción el lunes a las 05:55']],'',[AB,'JFK Terminal 4'],'transit']
+['Dom 07/02','viaje','paseo','Regreso',15,'',[['09:00','Salir todos juntos','Punto de encuentro sugerido: el Airbnb, a las 08:45. En Uber, salir cerca de las 10:00'],['11:30','Llegar a JFK, terminal 4',''],['14:25','Vuelo a Bogotá','Asunción el lunes a las 05:55']],'',[AB,'JFK Terminal 4'],'transit']
 ];
 function usd(n){return 'US$'+n.toFixed(2).replace('.',',')}
 function mapa(p,m){var u='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(p[0])+'&destination='+encodeURIComponent(p[p.length-1])+'&travelmode='+m;if(p.length>2)u+='&waypoints='+encodeURIComponent(p.slice(1,-1).join('|'));return u}
 var F=[['todo','Todos'],['tia','Con la tía'],['boda','Boda y familia'],['compra','Compras'],['paseo','Paseos y regreso']];
 function pintar(f){
 document.getElementById('days').innerHTML=D.filter(function(d){return f==='todo'||d[2].split(' ').indexOf(f)>-1}).map(function(d){
-var approx=['Dom 24/01','Vie 29/01','Lun 01/02','Mié 03/02'].indexOf(d[0])>-1?'≈ ':'';
+var approx=['Dom 24/01','Vie 29/01','Sáb 30/01','Lun 01/02','Mié 03/02'].indexOf(d[0])>-1?'≈ ':'';
 return '<article class="day" style="--c:'+C[d[1]]+'"><header><div><span class="date">'+d[0]+'</span><h3>'+d[3]+'</h3></div><div class="cost">Transporte '+approx+(d[4]?usd(d[4]):'US$0')+(d[5]?' · '+d[5]:'')+'</div></header><ol class="route">'+d[6].map(function(s){return '<li><span class="t">'+s[0]+'</span><b>'+s[1]+'</b>'+(s[2]?'<span class="note">'+s[2]+'</span>':'')+'</li>'}).join('')+'</ol>'+(d[7]?'<div class="tag">'+d[7]+'</div><br>':'')+'<a class="btn" href="'+mapa(d[8],d[9])+'">Abrir ruta en Google Maps</a></article>'}).join('');
 Array.prototype.forEach.call(document.querySelectorAll('#filters button'),function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});
 }
@@ -282,9 +364,91 @@ document.getElementById('detalle').innerHTML='Transporte: '+usd(tr)+'<br>Entrada
 }
 ['modo','rl','met','senior','m911','rock','skate','food','super','shop','bag'].forEach(function(i){document.getElementById(i).addEventListener('input',calc)});
 calc();
-var P=['Ahora: confirmar visa vigente y contratar seguro de viaje','Ahora: comprar El Rey León con asientos juntos','Ahora: decidir valija y comparar el precio online','Ahora: confirmar fechas de vuelo de los tíos y de Blanca','Antes de viajar: tarjetas sin contacto habilitadas para el exterior','Antes de viajar: ropa casual, normal y formal (sin blanco), más abrigo','06/01: venta de Broadway Week','Enero: revisar fechas de Restaurant Week','Enero: avisar al anfitrión la hora de llegada','Preguntar hora de la picada, restaurante del viernes y traslado de la boda','Lun 25/01 a las 7:00: reservar el museo 9/11'];
-var K='ny2027',S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+var P=['Ahora: comprar El Rey León con asientos juntos','Ahora: decidir valija y comparar el precio online','Antes de viajar: llevar la póliza del seguro y su teléfono de asistencia a mano','Antes de viajar: tarjetas sin contacto habilitadas para el exterior','Antes de viajar: ropa casual, normal y formal (sin blanco), más abrigo','06/01: venta de Broadway Week','Enero: revisar fechas de Restaurant Week','Enero: avisar al anfitrión la hora de llegada','Preguntar hora de la picada, restaurante del viernes y traslado de la boda','Lun 25/01 a las 7:00: reservar el museo 9/11'];
+var K='ny2027v2',S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 P.forEach(function(t,i){var l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.id='p'+i;c.checked=!!S[i];c.onchange=function(){S[i]=c.checked;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};l.appendChild(c);l.appendChild(document.createTextNode(t));document.getElementById('checks').appendChild(l)});
+</script>
+<script>
+(function(){
+var K='ny2027_gastos';
+var CATS=[['Transporte',133.75],['Entradas',179.76],['Comida fuera',350],['Supermercado',120],['Compras',300],['Valija',0],['Regalos',0],['Peluquería',0],['Imprevistos',0],['Otros',0]];
+var E={gastos:[],pres:{}},editando=null,porBorrar=null;
+function el(i){return document.getElementById(i)}
+function cent(n){return Math.round(n*100)}
+function fmt(c){var s=(Math.abs(c)/100).toFixed(2).split('.');return (c<0?'-':'')+'US$'+s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+s[1]}
+function plano(c){return (c/100).toFixed(2).replace('.',',')}
+/* acepta 12,50 · 12.50 · 1.234,50 */
+function leer(t){t=String(t).replace(/US\$|\$|\s/g,'');if(t.indexOf(',')>-1)t=t.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');return /^(\d+(\.\d*)?|\.\d+)$/.test(t)?cent(parseFloat(t)):NaN}
+function hoy(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function dia(f){return f.split('-').reverse().join('/')}
+function valido(g){return g&&typeof g.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(g.fecha)&&typeof g.cat==='string'&&typeof g.det==='string'&&typeof g.pago==='string'&&Number.isInteger(g.c)&&g.c>0}
+function cargar(){try{var d=JSON.parse(localStorage.getItem(K));if(d){E.gastos=(d.gastos||[]).filter(valido);E.pres=d.pres||{}}localStorage.setItem(K,JSON.stringify(E))}catch(e){el('g_aviso').hidden=false}}
+function guardar(){try{localStorage.setItem(K,JSON.stringify(E))}catch(e){el('g_aviso').hidden=false}}
+function pres(c){var n=c[0];return Number.isInteger(E.pres[n])&&E.pres[n]>=0?E.pres[n]:cent(c[1])}
+function celda(tr,t,cl){var td=document.createElement('td');td.textContent=t;if(cl)td.className=cl;tr.appendChild(td);return td}
+function boton(td,t,f){var b=document.createElement('button');b.type='button';b.className='mini';b.textContent=t;b.onclick=f;td.appendChild(b)}
+function ordenados(){return E.gastos.slice().sort(function(a,b){return a.fecha<b.fecha?-1:a.fecha>b.fecha?1:0})}
+function filas(){
+var t=el('g_filas');t.textContent='';
+if(!E.gastos.length){var tr=document.createElement('tr'),td=celda(tr,'Todavía no hay gastos anotados.','soft');td.colSpan=6;t.appendChild(tr)}
+ordenados().forEach(function(g){
+var tr=document.createElement('tr');celda(tr,dia(g.fecha));celda(tr,g.cat);celda(tr,g.det);celda(tr,g.pago);celda(tr,plano(g.c),'num');
+var a=celda(tr,'');boton(a,'Editar',function(){editar(g)});
+boton(a,porBorrar===g.id?'¿Seguro? Borrar':'Borrar',function(){
+if(porBorrar!==g.id){porBorrar=g.id;filas();return}
+E.gastos=E.gastos.filter(function(x){return x.id!==g.id});porBorrar=null;if(editando===g.id)limpiar();guardar();todo()});
+t.appendChild(tr)});
+}
+function suma(cat){return E.gastos.reduce(function(a,g){return a+(!cat||g.cat===cat?g.c:0)},0)}
+function totales(){
+var tp=CATS.reduce(function(a,c){return a+pres(c)},0),tg=suma(),d=tp-tg;
+el('g_total').textContent=plano(tg);el('g_tp').textContent=fmt(tp);el('g_tg').textContent=fmt(tg);el('g_td').textContent=fmt(d);el('g_td').className='num'+(d<0?' pasado':'');
+el('g_kp').textContent=fmt(tp);el('g_kg').textContent=fmt(tg);el('g_kd').textContent=fmt(Math.abs(d));el('g_kd').className=d<0?'pasado':'';el('g_kdl').textContent=d<0?'Te pasaste por':'Disponible';
+var p=tp?Math.round(tg*100/tp):0;el('g_barra').style.width=Math.min(100,p)+'%';el('g_barra').style.background=d<0?'var(--wtc)':p>=80?'var(--mid)':'var(--jc)';
+el('g_pct').textContent=tp?'Usaste el '+p+' % del presupuesto.':'Cargá un presupuesto para ver el avance.';
+CATS.forEach(function(c,i){var g=suma(c[0]),r=pres(c)-g;el('g_g'+i).textContent=fmt(g);el('g_d'+i).textContent=fmt(r);el('g_d'+i).className='num'+(r<0?' pasado':'')});
+}
+function resumen(){
+var t=el('g_resumen');t.textContent='';
+CATS.forEach(function(c,i){
+var tr=document.createElement('tr');celda(tr,c[0]);var td=celda(tr,'','num'),inp=document.createElement('input');
+inp.type='text';inp.inputMode='decimal';inp.className='pres';inp.id='g_p'+i;inp.setAttribute('aria-label','Presupuesto de '+c[0]);inp.value=plano(pres(c));
+inp.onchange=function(){var n=leer(inp.value);if(!isNaN(n)){E.pres[c[0]]=n;guardar()}inp.value=plano(pres(c));totales()};
+td.appendChild(inp);celda(tr,'','num').id='g_g'+i;celda(tr,'','num').id='g_d'+i;t.appendChild(tr)});
+}
+function todo(){filas();totales()}
+function limpiar(){editando=null;el('g_det').value='';el('g_monto').value='';el('g_error').hidden=true;el('g_titulo').textContent='Anotar un gasto';el('g_ok').textContent='Agregar gasto';el('g_cancelar').hidden=true}
+function editar(g){editando=g.id;porBorrar=null;el('g_fecha').value=g.fecha;el('g_cat').value=g.cat;el('g_det').value=g.det;el('g_monto').value=plano(g.c);el('g_pago').value=g.pago;el('g_titulo').textContent='Editar gasto';el('g_ok').textContent='Guardar cambios';el('g_cancelar').hidden=false;el('g_form').scrollIntoView();el('g_monto').focus()}
+el('g_form').onsubmit=function(ev){
+ev.preventDefault();var c=leer(el('g_monto').value),f=el('g_fecha').value;
+if(!f||!(c>0)){el('g_error').textContent=!f?'Elegí la fecha.':'Escribí un monto mayor que cero, por ejemplo 12,50.';el('g_error').hidden=false;return}
+var g={id:editando||Date.now().toString(36)+Math.random().toString(36).slice(2,7),fecha:f,cat:el('g_cat').value,det:el('g_det').value.trim(),pago:el('g_pago').value,c:c};
+if(editando)E.gastos=E.gastos.map(function(x){return x.id===editando?g:x});else E.gastos.push(g);
+guardar();limpiar();todo();el('g_msg').textContent='Gasto guardado: '+fmt(c)+' en '+g.cat+'.';
+};
+el('g_cancelar').onclick=limpiar;
+function bajar(nombre,texto,tipo){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([texto],{type:tipo}));a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}
+function q(t){t=String(t);if(/^[=+\-@]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'}
+el('g_csv').onclick=function(){
+var L=[['Fecha','Categoría','Detalle','Pagado con','Monto US$'].map(q).join(';')];
+ordenados().forEach(function(g){L.push([q(dia(g.fecha)),q(g.cat),q(g.det),q(g.pago),plano(g.c)].join(';'))});
+L.push([q('Total'),'','','',plano(suma())].join(';'));L.push('');L.push([q('Categoría'),q('Presupuesto'),q('Gastado'),q('Disponible')].join(';'));
+CATS.forEach(function(c){var g=suma(c[0]);L.push([q(c[0]),plano(pres(c)),plano(g),plano(pres(c)-g)].join(';'))});
+bajar('gastos-nueva-york-2027.csv','\ufeff'+L.join('\r\n'),'text/csv;charset=utf-8');
+};
+el('g_copia').onclick=function(){bajar('copia-gastos-ny2027.json',JSON.stringify(E),'application/json')};
+el('g_restaurar').onclick=function(){el('g_archivo').click()};
+el('g_archivo').onchange=function(){
+var f=this.files[0];if(!f)return;var r=new FileReader();
+r.onload=function(){try{var d=JSON.parse(r.result);if(!d||!Array.isArray(d.gastos))throw 0;var n=0;
+d.gastos.filter(valido).forEach(function(g){if(!E.gastos.some(function(x){return x.id===g.id})){E.gastos.push(g);n++}});
+Object.keys(d.pres||{}).forEach(function(k){if(!(k in E.pres))E.pres[k]=d.pres[k]});
+guardar();resumen();todo();el('g_msg').textContent='Copia recuperada: '+n+' gastos agregados.'}catch(e){el('g_msg').textContent='Ese archivo no es una copia de gastos.'}};
+r.readAsText(f);this.value='';
+};
+CATS.forEach(function(c){var o=document.createElement('option');o.textContent=c[0];el('g_cat').appendChild(o)});
+el('g_fecha').value=hoy();cargar();resumen();todo();
+})();
 </script>
 </body>
 </html>
